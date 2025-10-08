@@ -13,7 +13,10 @@ if (MSVC)
 endif()
 
 add_compile_options(${SANITIZE_FLAGS})
-add_link_options(${SANITIZE_FLAGS})
+
+if(MSVC AND ENABLE_ASAN)
+  add_link_options("$<${SANITIZE_CONDITION}:/INCREMENTAL:NO>")
+endif()
 
 # Helper function to copy ASan DLLs for a target
 function(copy_asan_dlls TARGET_NAME)
